@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 430" font-family="Atkinson Hyperlegible, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 430" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
   <title id="t">AI Cricket Coaching System architecture</title>
   <desc id="d">A batting clip is decoded once, MediaPipe extracts 33 landmarks per frame, the pose is cleaned, then four analysis branches (shot model, timing, balance, smoothing) feed a rule-based coach that writes and speaks feedback.</desc>
   <defs>
