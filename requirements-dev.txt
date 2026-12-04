@@ -1,0 +1,6 @@
+# Lightweight set for the unit tests (no TensorFlow / MediaPipe needed).
+numpy>=1.26
+pandas>=2.0
+opencv-python-headless>=4.8
+scikit-learn>=1.3
+pytest>=8.0
