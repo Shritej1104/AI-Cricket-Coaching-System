@@ -1,0 +1,74 @@
+{
+ "name": "five_class_v1",
+ "model_type": "pose_ensemble",
+ "created": "2026-11-05",
+ "status": "MAIN DEMO MODEL - passed all pre-registered gates; selection confirmed by the user on 5 Nov 2026. own_domain_v2 stays available as the 3-class fallback.",
+ "classes": [
+  "cover",
+  "pull",
+  "square_cut",
+  "straight",
+  "defense"
+ ],
+ "display_names": {
+  "straight": "Straight drive (incl. lofted)",
+  "defense": "Defensive shot"
+ },
+ "architecture": "own_domain_v2 pose LSTM recipe (production layer stack, 30x66 normalised pose, mirror augmentation/TTA) with Dense(5); no CNN half",
+ "use": "average the 3 seeds' probabilities; uncertain if top < 0.5 or seeds disagree",
+ "training_data": "CricShot10/rokmr public DEV 5 classes {'cover': 130, 'pull': 125, 'square_cut': 126, 'straight': 136, 'defense': 134} (research/non-commercial use) + broadcast pool (3 classes) + all 13 own clips (3 classes)",
+ "own_training_clips": [
+  "cover",
+  "cover1",
+  "cover2",
+  "cover3",
+  "cover4",
+  "pull",
+  "pull1",
+  "pull2",
+  "pull3",
+  "squarecut1",
+  "squarecut2",
+  "squarecut3",
+  "squarecut4"
+ ],
+ "epochs": 52,
+ "evidence": {
+  "own_camera_loco": {
+   "classes": [
+    "cover",
+    "pull",
+    "square_cut"
+   ],
+   "n": 13,
+   "correct": 10,
+   "balanced_accuracy": 0.767,
+   "summary": "10/13 correct (own_domain_v2 had 10/13); only cover/pull/square cut exist on your camera"
+  },
+  "public_test": {
+   "n": 165,
+   "balanced_accuracy": 0.616,
+   "recall": {
+    "cover": 0.588,
+    "pull": 0.562,
+    "square_cut": 0.516,
+    "straight": 0.647,
+    "defense": 0.765
+   },
+   "summary": "balanced accuracy 0.62 over 5 classes (n=165), recall cover 0.59 / pull 0.56 / square_cut 0.52 / straight 0.65 / defense 0.77"
+  }
+ },
+ "gates": {
+  "a_loco_ge_9_of_13": true,
+  "b_public_bal_ge_0_55": true,
+  "c_recall_straight_ge_0_5": true,
+  "c_recall_defense_ge_0_5": true,
+  "all_pass": true
+ },
+ "files_sha256": {
+  "seed0/lstm.keras": "df0f67f7496ef75500f97227556f9349c48d4faa097643ff342f2133bd0cc6fa",
+  "seed1/lstm.keras": "7315dabc9f88b670d102f45696277636a7767f11656dbc1be826ddd7831b3fa9",
+  "seed2/lstm.keras": "26d630d163526242a8f7880e7c2563800bda2186bfc4194dd85a2ff2732d59c8"
+ },
+ "report": "results/diagnostics/five_class_v1_20261105/EVALUATION_SUMMARY.md"
+}

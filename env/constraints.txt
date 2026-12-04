@@ -1,0 +1,7 @@
+# pip must NOT change these (they are what the models were run with); if a package needs another version, pip stops with an error.
+numpy==1.26.4
+tensorflow==2.15.0
+keras==2.15.0
+mediapipe==0.10.9
+protobuf==3.20.3
+opencv-python==4.10.0.84

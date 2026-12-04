@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 430" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">AI Cricket Coaching System architecture</title>
+  <desc id="d">A batting clip is decoded once, MediaPipe extracts 33 landmarks per frame, the pose is cleaned, then four analysis branches (shot model, timing, balance, smoothing) feed a rule-based coach that writes and speaks feedback.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6573"/></marker>
+    <style>
+      .box{fill:#ffffff;stroke:#C3CAD3;stroke-width:1.5}
+      .key{fill:#EAF1FB;stroke:#2B6FCC;stroke-width:1.8}
+      .h{font-size:17px;font-weight:700;fill:#1A2230}
+      .s{font-size:13.5px;fill:#5B6573}
+      .ln{stroke:#5B6573;stroke-width:1.6;fill:none;marker-end:url(#a)}
+      .lbl{font-size:13px;fill:#5B6573}
+    </style>
+  </defs>
+  <rect width="1100" height="430" fill="#F2F4F5"/>
+
+  <!-- input chain -->
+  <rect class="box" x="20" y="40" width="160" height="92" rx="8"/>
+  <text class="h" x="36" y="72">Video clip</text>
+  <text class="s" x="36" y="96">phone or webcam</text>
+  <text class="s" x="36" y="116">decoded once (OpenCV)</text>
+
+  <rect class="key" x="220" y="40" width="190" height="92" rx="8"/>
+  <text class="h" x="236" y="72">Pose estimation</text>
+  <text class="s" x="236" y="96">MediaPipe BlazePose</text>
+  <text class="s" x="236" y="116">33 landmarks per frame</text>
+
+  <rect class="box" x="450" y="40" width="190" height="92" rx="8"/>
+  <text class="h" x="466" y="72">Pose clean-up</text>
+  <text class="s" x="466" y="96">camera-motion correction</text>
+  <text class="s" x="466" y="116">identity filter</text>
+
+  <text class="lbl" x="680" y="80">one cleaned pose sequence</text>
+  <text class="lbl" x="680" y="100">feeds four analyses</text>
+
+  <path class="ln" d="M180 86 H216"/>
+  <path class="ln" d="M410 86 H446"/>
+
+  <!-- branches -->
+  <rect class="key" x="20" y="200" width="250" height="92" rx="8"/>
+  <text class="h" x="36" y="232">Shot recognition</text>
+  <text class="s" x="36" y="256">30x66 hip-centred pose windows</text>
+  <text class="s" x="36" y="276">3-seed LSTM, uncertainty flag</text>
+
+  <rect class="box" x="295" y="200" width="250" height="92" rx="8"/>
+  <text class="h" x="311" y="232">Movement timing</text>
+  <text class="s" x="311" y="256">hand-speed peak, ± error band</text>
+  <text class="s" x="311" y="276">variable-frame-rate safe</text>
+
+  <rect class="box" x="570" y="200" width="250" height="92" rx="8"/>
+  <text class="h" x="586" y="232">Balance</text>
+  <text class="s" x="586" y="256">follow-through sway vs the</text>
+  <text class="s" x="586" y="276">player's own earlier shots</text>
+
+  <rect class="box" x="845" y="200" width="235" height="92" rx="8"/>
+  <text class="h" x="861" y="232">Joint trajectories</text>
+  <text class="s" x="861" y="256">Kalman / RTS smoothing,</text>
+  <text class="s" x="861" y="276">descriptive only</text>
+
+  <path class="ln" d="M545 132 V160 H145 V196"/>
+  <path class="ln" d="M420 160 V196"/>
+  <path class="ln" d="M695 160 V196"/>
+  <path class="ln" d="M962 160 V196"/>
+  <path d="M545 160 H962" stroke="#5B6573" stroke-width="1.6" fill="none"/>
+
+  <!-- coach -->
+  <rect class="key" x="295" y="340" width="300" height="70" rx="8"/>
+  <text class="h" x="311" y="368">Coach rules</text>
+  <text class="s" x="311" y="392">each sentence tagged measured / estimate</text>
+
+  <rect class="box" x="640" y="340" width="300" height="70" rx="8"/>
+  <text class="h" x="656" y="368">Report and voice</text>
+  <text class="s" x="656" y="392">HTML report, Gradio app, speech</text>
+
+  <path class="ln" d="M145 292 V375 H291"/>
+  <path class="ln" d="M420 292 V336"/>
+  <path d="M695 292 V318" stroke="#5B6573" stroke-width="1.6" fill="none"/>
+  <path class="ln" d="M962 292 V318 H545 V336"/>
+  <path class="ln" d="M595 375 H636"/>
+</svg>

@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+# large or private artefacts
+results/
+data/
+models/candidates/
+models/legacy/
+*.mp4
+*.avi
+*.mov
+*.webm
+*.npz
+*.npy
+*.keras
+*.h5
+*.joblib
+.env
